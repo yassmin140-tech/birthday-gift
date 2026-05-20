@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد 🎁</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+        /* تأثير مطر القلوب */
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: fall linear infinite;
+            top: -20px;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+        /* كرت المفاجأة المركزي */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            border: 3px solid #ffb3c6;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        h1 {
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        .btn:hover {
+            background-color: #ff1493;
+            transform: scale(1.05);
+        }
+        /* مشغل الموسيقى المخفي */
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- موسيقى الخلفية (يمكنك تغيير الرابط برابط أغنية أخرى) -->
+    <audio id="bg-music" loop>
+        <source src="https://soundhelix.com" type="audio/mpeg">
+    </audio>
+
+    <!-- بطاقة التهنئة -->
+    <div class="card">
+        <h1 id="main-title">HAPPY BIRTHDAY! 🎉</h1>
+        <p id="sub-text">أتمنى لك عاماً مليئاً بالفرح والسعادة والنجاح. أنت شخص رائع ومميز جداً! ❤️</p>
+        <button class="btn" onclick="startSurprise()">اضغط للمفاجأة 🎁</button>
+    </div>
+
+    <script>
+        // دالة بدء المؤثرات والموسيقى عند الضغط
+        function startSurprise() {
+            // تشغيل الموسيقى
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => console.log("تحتاج المنصات لإذن تشغيل الصوت"));
+
+            // تغيير النصوص التفاعلية ديناميكيًا
+            document.getElementById('main-title').innerText = "إلى أعز الناس ✨";
+            
+            // إطلاق مطر القلوب
+            setInterval(createHeart, 300);
+        }
+
+        // دالة توليد القلوب المتساقطة تلقائياً
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            document.body.appendChild(heart);
+
+            // حذف القلب بعد انتهاء السقوط لتجنب بطء الصفحة
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
